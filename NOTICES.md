@@ -4,6 +4,15 @@ Code reused beyond a straight submodule pin or build dependency, with the attrib
 license requires. General credits (repos this project builds on or was informed by) are in
 `README.md`'s Credits section.
 
+## SQLite
+
+<https://sqlite.org/> - public domain ("The author disclaims copyright to this source code", the header
+comment of `sqlite3.c`). No attribution is required; recorded here so the vendored copy is traceable.
+
+- `src/third_party/sqlite/sqlite3.c` and `sqlite3.h` are the official amalgamation, version 3.54.1, taken
+  unmodified from <https://sqlite.org/2026/sqlite-amalgamation-3540100.zip> (SHA3-256
+  `92281c86e2957f9b9305890f9ac04204caa7b677cc868dc326d942689df28e30`). Inventory row in `THIRD_PARTY.md`.
+
 ## danielgomesvieira2000/body-harvest-recomp
 
 <https://github.com/danielgomesvieira2000/body-harvest-recomp> - MIT License, Copyright (c) 2026
