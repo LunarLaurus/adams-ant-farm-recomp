@@ -11,7 +11,7 @@ recompiled with N64Recomp, for 64-bit Windows and Linux. The US release and the 
 | Release | SHA-1 of the ROM |
 |---|---|
 | USA | `bbb6666f5014a473747ee4145f036d9fb25d7348` |
-| Europe (PAL), a preview | `67750e2e7ab46fedf65a271ab7f4c7aad92ae355` |
+| Europe (PAL) | `67750e2e7ab46fedf65a271ab7f4c7aad92ae355` |
 
 The launcher tells the two apart from the file and starts the matching game. The package contains no copy of the ROM: you point the
 launcher at your own file.
@@ -27,10 +27,33 @@ of each file. Builds below 1.0 are not finished; the release notes list what is 
 `SDL2.dll` into `libs/`, checking it against a pinned SHA-256 before it is used. You need the *Microsoft Visual C++ Redistributable
 (x64) 2015-2022*. The programs are **unsigned**, so Windows SmartScreen may warn the first time.
 
-**Linux (x86-64).** Unpack and run `./bh-launcher`. You need SDL2, libcurl (`libcurl.so.4`) and GTK 3 from your distribution.
+**Linux (x86-64).** Unpack and run `./bh-launcher`. You need libcurl (`libcurl.so.4`) and GTK 3 from your distribution; SDL2 is in the
+package folder and is loaded from there. The programs need glibc 2.34 or newer (checked on every build, not measured on any distribution
+here) and a Vulkan driver for the game itself.
+
+The project's continuous integration starts the Linux package, with no display, in a current Fedora container and a current Arch Linux
+container (Arch stands in for SteamOS 3, which is Arch-based; Valve's own snapshot is older than the current Arch, so this is not a test of
+SteamOS itself). Each container has only these packages installed on top of its base image:
+
+| Distribution | Packages installed | Result |
+|---|---|---|
+| Fedora Linux 45 (glibc 2.44) | `gtk3 libcurl vulkan-loader mesa-vulkan-drivers` | both games boot (2026-12-06, package 0.11.125) |
+| Arch Linux (current, glibc 2.44, SteamOS stand-in) | `gtk3 curl vulkan-icd-loader vulkan-swrast` | both games boot (2026-12-06, package 0.11.125) |
+
+On Fedora the launcher prints `/lib64/libcurl.so.4: no version information available`; it is a harmless warning and the launcher runs.
+
+Not tried: a real Steam Deck, or any distribution's real desktop. The check boots both games on the null renderer, so it does not exercise
+a graphics driver.
 
 Then choose your ROM in the launcher and press **Play**. A graphics card with Vulkan support is needed; on Windows you can switch the
 graphics API to Direct3D 12 in the launcher if the game will not start (its two extra files are downloaded when you do).
+
+## The map tool
+
+The package also holds `bh-map-tool` (`bh-map-tool.exe` on Windows), a viewer for the level data in your own ROM and a map editor. Run it from
+the package folder and open your ROM in it, or start it with `bh-map-tool --rom <path>`; it only reads the ROM. A map you save becomes a mod in
+the `mods` folder of the session folder the game reads, and the tool lists it in `mods.json` there, so the game loads it on its next start.
+On Linux it needs GTK 3 (already in the list above) and nothing more; on Windows it needs the same `SDL2.dll` the launcher downloads.
 
 ## What it adds
 
@@ -43,6 +66,13 @@ graphics API to Direct3D 12 in the launcher if the game will not start (its two 
 - **Audio:** the game's own sound microcode, recompiled rather than imitated.
 
 Defaults reproduce the original game, so an untouched install plays like the console.
+
+## Randomizer (experimental)
+
+The launcher has a **Randomizer (experimental)** seed field, empty and off by default. With a seed (a number, or a `BHSEED1/...` code
+someone shared; **Random seed** picks one), Play shuffles where alien waves and vehicles spawn, and the same seed gives the same game each
+time. Nobody has checked that the result can be played: a shuffled spawn may land somewhere odd or out of reach. Leave the field empty and
+the game is exactly as your ROM has it.
 
 ## Screenshots
 
@@ -69,7 +99,6 @@ Questions, ideas and "how do I...?" go in [Discussions](../../discussions). Plea
 
 ## Known limits
 
-- The PAL version is a preview; the release notes list the gaps that are known.
 - This is a pre-1.0 build, so its debug tools (F8) are still in the game.
 
 ## Licence
