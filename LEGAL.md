@@ -64,9 +64,10 @@ copy. Each statement rests on `docs/reference/ASSET-POSITION.md`, which records 
 release v0.10.4.
 
 **What a release contains.** A release is a Linux archive, a Windows archive and a source archive. The first two hold the
-programs (`adams-ant-farm`, its European variant `adams-ant-farm-eu`, and the launcher `bh-launcher`), a `README.txt`, and a
+programs (`adams-ant-farm`, its European variant `adams-ant-farm-eu`, the launcher `bh-launcher`, and the map tool `bh-map-tool`), a `README.txt`, and a
 `legal` folder with the licences, the pinned dependency commits (`PINS.txt`), the corresponding-source pointer (`SOURCE.txt`)
-and the patches applied to the dependencies. They hold no data files, and the Windows archive holds no libraries: the launcher
+and the patches applied to the dependencies. They hold no data files. The Linux archive holds one library, SDL2
+(`libSDL2-2.0.so.0`, built from the pinned SDL2 release archive). The Windows archive holds no libraries: the launcher
 downloads `SDL2.dll` (and, for Direct3D 12, the shader-compiler libraries) on first use and checks them against hashes pinned in
 this repository. A release contains no ROM, no dump of one, and no extracted textures, models, audio or text of the game. A scan
 of both packages for any 64-byte run of the player's ROM found none, and no section of any program is of ROM size.
